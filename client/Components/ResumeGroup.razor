@@ -1,0 +1,41 @@
+@* One labelled group of the resume (Education, Experience, Leadership). *@
+<div class="resume-group">
+    <h3 class="resume-label">@Label</h3>
+    <div class="resume-entries">
+        @foreach (var entry in Entries)
+        {
+            <article class="resume-entry">
+                <header class="resume-org">
+                    <h4>@entry.Org</h4>
+                    @if (!string.IsNullOrWhiteSpace(entry.Location))
+                    {
+                        <span>@entry.Location</span>
+                    }
+                </header>
+                @foreach (var role in entry.Roles)
+                {
+                    <div class="resume-role">
+                        <div class="resume-role-head">
+                            <span class="resume-title">@role.Title</span>
+                            <span class="resume-dates">@role.Dates</span>
+                        </div>
+                        @if (role.Bullets.Count > 0)
+                        {
+                            <ul>
+                                @foreach (var b in role.Bullets)
+                                {
+                                    <li>@b</li>
+                                }
+                            </ul>
+                        }
+                    </div>
+                }
+            </article>
+        }
+    </div>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter, EditorRequired] public List<ResumeEntry> Entries { get; set; } = new();
+}

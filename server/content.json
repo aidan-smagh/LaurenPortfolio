@@ -1,0 +1,175 @@
+{
+  "home": {
+    "name": "Lauren Romanelli",
+    "about": [
+      "Placeholder: write a short intro here, covering who you are, what you study, and what draws you to sports media.",
+      "Placeholder: a second paragraph about how you work, what you love shooting, and what you're looking for next."
+    ],
+    "equipment": [
+      { "name": "Camera body", "detail": "Details coming soon" },
+      { "name": "Lenses", "detail": "Details coming soon" },
+      { "name": "Audio / lighting", "detail": "Details coming soon" }
+    ],
+    "apps": [
+      { "name": "Editing app", "detail": "Details coming soon" },
+      { "name": "Design app", "detail": "Details coming soon" },
+      { "name": "Scheduling / analytics", "detail": "Details coming soon" }
+    ],
+    "resume": {
+      "pdf": "/media/resume/Lauren-Romanelli-Resume.pdf",
+      "education": [
+        {
+          "org": "James Madison University",
+          "location": "Harrisonburg, VA",
+          "roles": [
+            {
+              "title": "Bachelor of Arts",
+              "dates": "Expected May 2027",
+              "bullets": [
+                "Major in Communication Studies, Generalist concentration",
+                "Major in Media Arts & Design, Interactive Design concentration"
+              ]
+            }
+          ]
+        }
+      ],
+      "experience": [
+        {
+          "org": "James Madison University",
+          "location": "Harrisonburg, VA",
+          "roles": [
+            {
+              "title": "Athletics Communications Intern",
+              "dates": "September 2026 – Present",
+              "bullets": [
+                "Create promotional and social media content for sport programs",
+                "Assist with in-game statistics and setup/teardown at home games"
+              ]
+            },
+            {
+              "title": "Creative Services Intern",
+              "dates": "November 2026 – Present",
+              "bullets": [
+                "Create promotional graphics and professional video for JMU Athletics"
+              ]
+            }
+          ]
+        },
+        {
+          "org": "JMU Ice Hockey Club",
+          "location": "Harrisonburg, VA",
+          "roles": [
+            {
+              "title": "Social Media Manager & Photographer",
+              "dates": "September 2026 – Present",
+              "bullets": [
+                "Post in-game updates, highlights, and promotional content, including interviews with coaches and players",
+                "Coordinate with other media interns to develop content across relevant social platforms",
+                "Promote upcoming games, fundraisers, alumni events, and fan engagement events",
+                "Help increase awareness among current and prospective students, alumni, and fans"
+              ]
+            }
+          ]
+        },
+        {
+          "org": "Staunton Braves",
+          "location": "Staunton, VA",
+          "roles": [
+            {
+              "title": "Summer Intern, Game Operations & Media Relations",
+              "dates": "May – July 2026",
+              "bullets": [
+                "Coordinated and directed two “Bugaloo Ball” nights, with responsibilities including creating an entertainment schedule, filming and editing social media content in-game, directing 20+ players and staff to perform activities such as dances and skits, and facilitating activities to directly involve fans",
+                "Managed team social media accounts, including launching a new TikTok account that generated nearly 70,000 views and 1,000 followers in one season. Planned, filmed, and edited original content to drive audience engagement",
+                "Supported all aspects of game-day operations, including facility setup, fan experience, between-inning entertainment, and post-game breakdown for a collegiate summer baseball organization",
+                "Conducted post-game interviews with players and coaching staff following every home game for social media distribution",
+                "Captured 100+ pieces of photo and video for all home games and most away games"
+              ]
+            }
+          ]
+        },
+        {
+          "org": "By Lolo’s Creative",
+          "location": "",
+          "roles": [
+            {
+              "title": "Freelance Photography",
+              "dates": "April 2024 – Present",
+              "bullets": [
+                "Specialization in sports and action photography, as well as portrait photography",
+                "Editing and delivery of professional photo and video assets using Adobe Creative Cloud and Pixieset"
+              ]
+            }
+          ]
+        }
+      ],
+      "leadership": [
+        {
+          "org": "Gamma Phi Beta Sorority",
+          "location": "James Madison University",
+          "roles": [
+            { "title": "Assistant Webmaster", "dates": "2025", "bullets": [] },
+            { "title": "Historian", "dates": "2024", "bullets": [] }
+          ]
+        }
+      ],
+      "skills": [
+        {
+          "label": "Technologies",
+          "items": ["Adobe Creative Cloud", "Microsoft Office", "iMovie", "Canva", "Pixieset", "TikTok", "Instagram"]
+        },
+        {
+          "label": "Creative Services",
+          "items": ["Photography", "Videography", "Image & Video editing", "Content creation & strategy", "Social media management"]
+        },
+        {
+          "label": "Other",
+          "items": ["Event planning & coordination", "Project management", "Leadership", "Communication", "Problem solving"]
+        }
+      ]
+    },
+    "contact": {
+      "email": "lmromanelli@gmail.com",
+      "phone": "(757) 670-0570"
+    }
+  },
+  "tabs": [
+    {
+      "slug": "braves",
+      "label": "Staunton Braves",
+      "title": "Staunton Braves",
+      "role": "Placeholder: your role, season",
+      "summary": "Placeholder: a sentence or two about what you did for the Braves.",
+      "accent": "#c8102e",
+      "comingSoon": false,
+      "sections": [
+        { "id": "photography", "label": "Photography", "kind": "photos" },
+        { "id": "social", "label": "Social Content", "kind": "social" }
+      ]
+    },
+    {
+      "slug": "jmu-hockey",
+      "label": "JMU Hockey",
+      "title": "JMU Hockey",
+      "role": "Placeholder: your role, season",
+      "summary": "Placeholder: a sentence or two about what you did for JMU Hockey.",
+      "accent": "#cbb677",
+      "comingSoon": false,
+      "sections": [
+        { "id": "photography", "label": "Photography", "kind": "photos" },
+        { "id": "videography", "label": "Videography", "kind": "videos" },
+        { "id": "social", "label": "Social Content", "kind": "social" }
+      ]
+    },
+    {
+      "slug": "dc-united",
+      "label": "DC United",
+      "title": "DC United",
+      "role": "",
+      "summary": "",
+      "accent": "#ef3e42",
+      "comingSoon": true,
+      "sections": []
+    }
+  ]
+}

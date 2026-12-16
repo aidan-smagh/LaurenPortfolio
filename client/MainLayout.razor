@@ -1,0 +1,31 @@
+﻿@inherits LayoutComponentBase
+@inject PortfolioApi Api
+
+<header class="site-header">
+    <nav class="tabs" aria-label="Main">
+        @if (_nav is not null)
+        {
+            @foreach (var tab in _nav.Tabs)
+            {
+                <NavLink class="tab" href="@tab.Slug" Match="NavLinkMatch.All">@tab.Label</NavLink>
+            }
+        }
+    </nav>
+</header>
+
+<main>
+    @Body
+</main>
+
+<footer class="site-footer">
+    <span>© 2026 BYLOLOSCREATIVE</span>
+</footer>
+
+@code {
+    private NavInfo? _nav;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _nav = await Api.GetNavAsync();
+    }
+}

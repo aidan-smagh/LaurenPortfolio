@@ -1,0 +1,15 @@
+{
+  "name": "lauren-portfolio-server",
+  "version": "1.0.0",
+  "description": "Express backend for the portfolio",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "build": "dotnet publish ../client/Client.csproj -c Release -o ../client/dist",
+    "dev": "npm run build && npm start"
+  },
+  "dependencies": {
+    "express": "^4.22.3"
+  },
+  "private": true
+}

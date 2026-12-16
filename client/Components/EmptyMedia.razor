@@ -1,0 +1,8 @@
+@* Shown where a section has no files yet, so it's obvious where they go. *@
+<div class="empty-media">
+    <p>No files yet. Add them to <code>server/media/@Folder/</code></p>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public string Folder { get; set; } = "";
+}

@@ -1,0 +1,116 @@
+@page "/"
+@inject PortfolioApi Api
+
+<PageTitle>@(_home?.Name ?? "Portfolio")</PageTitle>
+
+@if (_home is null)
+{
+    <div class="boot">Loading…</div>
+}
+else
+{
+    <section class="hero">
+        <h1 class="display">Portfolio</h1>
+    </section>
+
+    <section class="block" id="about">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-body">
+            @foreach (var p in _home.About)
+            {
+                <p>@p</p>
+            }
+        </div>
+    </section>
+
+    <section class="block" id="equipment">
+        <h2 class="section-title">Equipment &amp; Apps</h2>
+        <div class="kit">
+            <div>
+                <h3 class="kit-heading">Equipment</h3>
+                <ul class="kit-list">
+                    @foreach (var item in _home.Equipment)
+                    {
+                        <li><strong>@item.Name</strong><span>@item.Detail</span></li>
+                    }
+                </ul>
+            </div>
+            <div>
+                <h3 class="kit-heading">Apps</h3>
+                <ul class="kit-list">
+                    @foreach (var item in _home.Apps)
+                    {
+                        <li><strong>@item.Name</strong><span>@item.Detail</span></li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="block" id="resume">
+        <div class="section-head">
+            <h2 class="section-title">Resumé</h2>
+            <a class="pill-button" href="@_home.Resume.Pdf" download>Download PDF</a>
+        </div>
+
+        <div class="resume-sheet">
+            <header class="resume-top">
+                <p class="resume-name">@_home.Name</p>
+                <p class="resume-contact">
+                    <a href="mailto:@_home.Contact.Email">@_home.Contact.Email</a>
+                    <span aria-hidden="true">|</span>
+                    <a href="tel:@PhoneDigits">@_home.Contact.Phone</a>
+                </p>
+            </header>
+
+            <ResumeGroup Label="Education" Entries="_home.Resume.Education" />
+            <ResumeGroup Label="Experience" Entries="_home.Resume.Experience" />
+            <ResumeGroup Label="Leadership" Entries="_home.Resume.Leadership" />
+
+            <div class="resume-group">
+                <h3 class="resume-label">Skills</h3>
+                <div class="resume-skills">
+                    @foreach (var group in _home.Resume.Skills)
+                    {
+                        <div class="skill-row">
+                            <span class="skill-label">@group.Label</span>
+                            <ul class="chips">
+                                @foreach (var item in group.Items)
+                                {
+                                    <li>@item</li>
+                                }
+                            </ul>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="block" id="contact">
+        <h2 class="section-title">Contact</h2>
+        <div class="contact-links">
+            <a class="contact-link" href="mailto:@_home.Contact.Email">
+                <span class="contact-kind">Email</span>
+                <span class="contact-value">@_home.Contact.Email</span>
+            </a>
+            <a class="contact-link" href="tel:@PhoneDigits">
+                <span class="contact-kind">Phone</span>
+                <span class="contact-value">@_home.Contact.Phone</span>
+            </a>
+        </div>
+    </section>
+}
+
+@code {
+    private HomeContent? _home;
+
+    // "(757) 670-0570" -> "+17576700570" for tel: links
+    private string PhoneDigits =>
+        "+1" + new string((_home?.Contact.Phone ?? "").Where(char.IsDigit).ToArray());
+
+    protected override async Task OnInitializedAsync()
+    {
+        _home = await Api.GetHomeAsync();
+    }
+}

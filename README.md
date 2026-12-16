@@ -1,1 +1,42 @@
 # LaurenPortfolio
+
+Sports media portfolio. The frontend is **C# / Blazor WebAssembly** (`client/`) and the backend is **Express** (`server/`), which serves the tab routes, the content API and the media files.
+
+## Run it
+
+Needs Node 18+ and the .NET 7 SDK.
+
+```bash
+cd server
+npm install
+npm run dev      # builds the C# frontend, then starts http://localhost:3000
+```
+
+After the first build, `npm start` runs the server without rebuilding. Rebuild (`npm run build`) after changing anything in `client/`.
+
+## Tabs (routes)
+
+| Route         | Page                                         |
+| ------------- | -------------------------------------------- |
+| `/`           | Home: About Me, Equipment & Apps             |
+| `/braves`     | Staunton Braves: Photography, Social Content |
+| `/jmu-hockey` | JMU Hockey: Photography, Videography, Social |
+| `/dc-united`  | DC United: coming soon                       |
+
+Text for every page (bio, equipment, apps, role and summary per tab, accent colors) lives in **`server/content.json`**. Edits show up on refresh, with no rebuild needed.
+
+## Adding photos and videos
+
+Drop files into the matching folder. They appear automatically, sorted by filename, so prefix them `01-`, `02-` … to control order:
+
+```
+server/media/braves/photography/
+server/media/braves/social/          ← shown inside phone frames
+server/media/jmu-hockey/photography/
+server/media/jmu-hockey/videography/ ← .mp4 / .mov / .webm
+server/media/jmu-hockey/social/
+```
+
+Images: jpg, png, webp, gif, avif. Videos: mp4, webm, mov, m4v. The filename (minus the number prefix) is used as the alt text, e.g. `03-game-winning-goal.jpg`.
+
+To launch DC United later, set `"comingSoon": false` in `content.json`, give it `sections` like the other tabs, and create its media folders.

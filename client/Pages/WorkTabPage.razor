@@ -1,0 +1,76 @@
+@page "/{Slug}"
+@inject PortfolioApi Api
+@inject IJSRuntime JS
+
+@* One page per work experience. Which tabs exist (and what's in them) comes
+   from server/content.json via the Express API. *@
+
+@if (_loading)
+{
+    <div class="boot">Loading…</div>
+}
+else if (_tab is null)
+{
+    <PageTitle>Not found</PageTitle>
+    <NotFoundMessage />
+}
+else
+{
+    <PageTitle>@_tab.Title</PageTitle>
+
+    <div class="work" style="--accent: @_tab.Accent">
+        <section class="work-header">
+            <h1 class="display">@_tab.Title</h1>
+
+            @if (!_tab.ComingSoon)
+            {
+                @if (!string.IsNullOrWhiteSpace(_tab.Role))
+                {
+                    <p class="work-role">@_tab.Role</p>
+                }
+                @if (!string.IsNullOrWhiteSpace(_tab.Summary))
+                {
+                    <p class="work-summary">@_tab.Summary</p>
+                }
+                <nav class="subnav" aria-label="Sections">
+                    @foreach (var s in _tab.Sections)
+                    {
+                        <button type="button" @onclick="() => ScrollTo(s.Id)">@s.Label</button>
+                    }
+                </nav>
+            }
+        </section>
+
+        @if (_tab.ComingSoon)
+        {
+            <section class="coming-soon">
+                <p class="coming-soon-label">Coming soon</p>
+                <p>Work from this role will be posted here.</p>
+            </section>
+        }
+        else
+        {
+            @foreach (var section in _tab.Sections)
+            {
+                <MediaSection Slug="@_tab.Slug" Section="section" />
+            }
+        }
+    </div>
+}
+
+@code {
+    [Parameter] public string Slug { get; set; } = "";
+
+    private WorkTab? _tab;
+    private bool _loading = true;
+
+    // Runs on first load and again when switching between tabs.
+    protected override async Task OnParametersSetAsync()
+    {
+        _loading = true;
+        _tab = await Api.GetTabAsync(Slug);
+        _loading = false;
+    }
+
+    private Task ScrollTo(string id) => JS.InvokeVoidAsync("scrollToSection", id).AsTask();
+}

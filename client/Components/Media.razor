@@ -1,0 +1,22 @@
+@if (Item.Type == "video")
+{
+    @if (Autoplay)
+    {
+        <video src="@Item.Url" autoplay muted loop playsinline aria-label="@Item.Alt"></video>
+    }
+    else
+    {
+        <video src="@Item.Url" controls preload="metadata" playsinline aria-label="@Item.Alt"></video>
+    }
+}
+else
+{
+    <img src="@Item.Url" alt="@Item.Alt" loading="lazy" />
+}
+
+@code {
+    [Parameter, EditorRequired] public MediaItem Item { get; set; } = default!;
+
+    /// <summary>Muted looping playback, used inside the phone frames.</summary>
+    [Parameter] public bool Autoplay { get; set; }
+}
