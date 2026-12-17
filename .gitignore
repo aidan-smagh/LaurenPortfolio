@@ -3,3 +3,4 @@ bin/
 obj/
 client/dist/
 .DS_Store
+server/.cache/

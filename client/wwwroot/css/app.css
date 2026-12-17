@@ -186,13 +186,15 @@ a { color: inherit; }
 /* ---- Media ----------------------------------------------------------------- */
 
 .photo-grid {
-    columns: 3 280px;
-    column-gap: 12px;
+    columns: 4 200px;
+    column-gap: 10px;
+    max-width: 1100px;
+    margin: 0 auto;
 }
 
 .photo-grid img, .photo-grid video {
     width: 100%;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
     break-inside: avoid;
 }
 

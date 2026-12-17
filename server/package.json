@@ -9,7 +9,8 @@
     "dev": "npm run build && npm start"
   },
   "dependencies": {
-    "express": "^4.22.3"
+    "express": "^4.22.3",
+    "sharp": "^0.35.6"
   },
   "private": true
 }

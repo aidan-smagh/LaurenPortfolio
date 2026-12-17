@@ -37,6 +37,6 @@ server/media/jmu-hockey/videography/ ← .mp4 / .mov / .webm
 server/media/jmu-hockey/social/
 ```
 
-Images: jpg, png, webp, gif, avif. Videos: mp4, webm, mov, m4v. The filename (minus the number prefix) is used as the alt text, e.g. `03-game-winning-goal.jpg`.
+Images: jpg, png, webp, gif, avif, heic. Drop in full-size originals: the server makes a resized WebP copy of each photo (max 1000px, ~50 KB) in `server/.cache/` and serves that instead, so pages load fast. Copies are made at startup and whenever a new or replaced photo is first requested; deleting `.cache/` is safe. Videos: mp4, webm, mov, m4v. The filename (minus the number prefix) is used as the alt text, e.g. `03-game-winning-goal.jpg`.
 
 To launch DC United later, set `"comingSoon": false` in `content.json`, give it `sections` like the other tabs, and create its media folders.
