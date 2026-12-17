@@ -6,14 +6,32 @@
       "Placeholder: a second paragraph about how you work, what you love shooting, and what you're looking for next."
     ],
     "equipment": [
-      { "name": "Camera body", "detail": "Details coming soon" },
-      { "name": "Lenses", "detail": "Details coming soon" },
-      { "name": "Audio / lighting", "detail": "Details coming soon" }
+      {
+        "name": "Camera body",
+        "detail": "Details coming soon"
+      },
+      {
+        "name": "Lenses",
+        "detail": "Details coming soon"
+      },
+      {
+        "name": "Audio / lighting",
+        "detail": "Details coming soon"
+      }
     ],
     "apps": [
-      { "name": "Editing app", "detail": "Details coming soon" },
-      { "name": "Design app", "detail": "Details coming soon" },
-      { "name": "Scheduling / analytics", "detail": "Details coming soon" }
+      {
+        "name": "Editing app",
+        "detail": "Details coming soon"
+      },
+      {
+        "name": "Design app",
+        "detail": "Details coming soon"
+      },
+      {
+        "name": "Scheduling / analytics",
+        "detail": "Details coming soon"
+      }
     ],
     "resume": {
       "pdf": "/media/resume/Lauren-Romanelli-Resume.pdf",
@@ -108,23 +126,51 @@
           "org": "Gamma Phi Beta Sorority",
           "location": "James Madison University",
           "roles": [
-            { "title": "Assistant Webmaster", "dates": "2025", "bullets": [] },
-            { "title": "Historian", "dates": "2024", "bullets": [] }
+            {
+              "title": "Assistant Webmaster",
+              "dates": "2025",
+              "bullets": []
+            },
+            {
+              "title": "Historian",
+              "dates": "2024",
+              "bullets": []
+            }
           ]
         }
       ],
       "skills": [
         {
           "label": "Technologies",
-          "items": ["Adobe Creative Cloud", "Microsoft Office", "iMovie", "Canva", "Pixieset", "TikTok", "Instagram"]
+          "items": [
+            "Adobe Creative Cloud",
+            "Microsoft Office",
+            "iMovie",
+            "Canva",
+            "Pixieset",
+            "TikTok",
+            "Instagram"
+          ]
         },
         {
           "label": "Creative Services",
-          "items": ["Photography", "Videography", "Image & Video editing", "Content creation & strategy", "Social media management"]
+          "items": [
+            "Photography",
+            "Videography",
+            "Image & Video editing",
+            "Content creation & strategy",
+            "Social media management"
+          ]
         },
         {
           "label": "Other",
-          "items": ["Event planning & coordination", "Project management", "Leadership", "Communication", "Problem solving"]
+          "items": [
+            "Event planning & coordination",
+            "Project management",
+            "Leadership",
+            "Communication",
+            "Problem solving"
+          ]
         }
       ]
     },
@@ -138,14 +184,28 @@
       "slug": "braves",
       "label": "Staunton Braves",
       "title": "Staunton Braves",
-      "role": "Placeholder: your role, season",
-      "summary": "Placeholder: a sentence or two about what you did for the Braves.",
-      "accent": "#c8102e",
+      "role": "Game Operations & Media Relations Intern, 2026",
+      "summary": "During the 2026 Valley Baseball League season, I had the opportunity to work for the Braves across several different areas including photography, social media management, content creation, game operations, and fan engagement initiatives.",
       "comingSoon": false,
       "sections": [
-        { "id": "photography", "label": "Photography", "kind": "photos" },
-        { "id": "social", "label": "Social Content", "kind": "social" }
-      ]
+        {
+          "id": "photography",
+          "label": "Photography",
+          "kind": "photos"
+        },
+        {
+          "id": "social",
+          "label": "Social Content",
+          "kind": "social",
+          "theme": "asphalt"
+        },
+        {
+          "id": "bugaloo",
+          "label": "Bugaloo Ball",
+          "kind": "extra"
+        }
+      ],
+      "hero": "/media/braves/hero/dugout.webp"
     },
     {
       "slug": "jmu-hockey",
@@ -156,10 +216,24 @@
       "accent": "#cbb677",
       "comingSoon": false,
       "sections": [
-        { "id": "photography", "label": "Photography", "kind": "photos" },
-        { "id": "videography", "label": "Videography", "kind": "videos" },
-        { "id": "social", "label": "Social Content", "kind": "social" }
-      ]
+        {
+          "id": "photography",
+          "label": "Photography",
+          "kind": "photos"
+        },
+        {
+          "id": "videography",
+          "label": "Videography",
+          "kind": "videos"
+        },
+        {
+          "id": "social",
+          "label": "Social Content",
+          "kind": "social",
+          "links": []
+        }
+      ],
+      "hero": ""
     },
     {
       "slug": "dc-united",
@@ -169,7 +243,8 @@
       "summary": "",
       "accent": "#ef3e42",
       "comingSoon": true,
-      "sections": []
+      "sections": [],
+      "hero": ""
     }
   ]
 }

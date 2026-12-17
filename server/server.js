@@ -107,6 +107,64 @@ async function warmCache() {
   if (jobs.length) console.log(`Web copies ready for ${jobs.length} photos (${Date.now() - started} ms)`);
 }
 
+// ---- TikTok links ----------------------------------------------------------
+
+// Short share links (tiktok.com/t/...) redirect to the full video URL, which
+// holds the video id the embedded player needs. Resolved ids are saved so each
+// link is only looked up once.
+const TIKTOK_CACHE_FILE = path.join(__dirname, ".cache", "tiktok.json");
+let tiktokIds = {};
+try {
+  tiktokIds = JSON.parse(fs.readFileSync(TIKTOK_CACHE_FILE, "utf8"));
+} catch {}
+
+const TIKTOK_ID = /tiktok\.com\/@[^/]+\/(?:video|photo)\/(\d+)/;
+
+async function resolveTikTok(link) {
+  const direct = link.match(TIKTOK_ID);
+  if (direct) return direct[1];
+  if (tiktokIds[link]) return tiktokIds[link];
+  try {
+    const res = await fetch(link, {
+      redirect: "follow",
+      headers: { "user-agent": "Mozilla/5.0" },
+      signal: AbortSignal.timeout(8000),
+    });
+    const id = (res.url.match(TIKTOK_ID) || [])[1];
+    if (!id) return null;
+    tiktokIds[link] = id;
+    fs.mkdirSync(path.dirname(TIKTOK_CACHE_FILE), { recursive: true });
+    fs.writeFileSync(TIKTOK_CACHE_FILE, JSON.stringify(tiktokIds, null, 2));
+    return id;
+  } catch (err) {
+    console.warn(`Could not resolve TikTok link ${link}: ${err.message}`);
+    return null;
+  }
+}
+
+// Instagram post/reel links carry their shortcode in the URL, no lookup needed.
+const INSTAGRAM_CODE = /instagram\.com\/(?:[^/]+\/)?(reel|reels|p|tv)\/([\w-]+)/;
+
+// Turns a section's "links" list (TikTok and Instagram) into media items. A
+// link that can't be resolved still shows up, as a plain "Watch on ..." tile.
+async function linkItems(tab, section) {
+  const links = section.links || [];
+  return Promise.all(
+    links.map(async (link) => {
+      const ig = link.match(INSTAGRAM_CODE);
+      if (ig) {
+        const kind = ig[1] === "p" ? "p" : "reel";
+        return { type: "instagram", url: link, videoId: `${kind}/${ig[2]}`, alt: `${tab.title} Instagram` };
+      }
+      if (/tiktok\.com/.test(link)) {
+        return { type: "tiktok", url: link, videoId: await resolveTikTok(link), alt: `${tab.title} TikTok` };
+      }
+      console.warn(`Unsupported link in ${tab.slug}/${section.id}: ${link}`);
+      return { type: "link", url: link, videoId: null, alt: `${tab.title} post` };
+    })
+  );
+}
+
 const app = express();
 
 // ---- API ------------------------------------------------------------------
@@ -123,13 +181,17 @@ app.get("/api/home", (req, res) => {
   res.json(loadContent().home);
 });
 
-app.get("/api/tabs/:slug", (req, res) => {
+app.get("/api/tabs/:slug", async (req, res) => {
   const tab = loadContent().tabs.find((t) => t.slug === req.params.slug);
   if (!tab) return res.status(404).json({ error: "Not found" });
-  res.json({
-    ...tab,
-    sections: tab.sections.map((s) => ({ ...s, items: listMedia(tab, s) })),
-  });
+  const sections = await Promise.all(
+    tab.sections.map(async ({ links, ...s }) => ({
+      ...s,
+      // TikTok links first (in the order listed), then files from the folder.
+      items: [...(await linkItems(tab, { ...s, links })), ...listMedia(tab, s)],
+    }))
+  );
+  res.json({ ...tab, sections });
 });
 
 app.use("/api", (req, res) => res.status(404).json({ error: "Not found" }));
