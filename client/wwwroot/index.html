@@ -23,6 +23,26 @@
         <a class="dismiss">✕</a>
     </div>
     <script>
+        // Used by the social videos: click toggles sound. Only one video plays
+        // sound at a time. Returns whether the clicked video is now muted.
+        window.startMuted = (video) => {
+            video.muted = true;
+            video.play().catch(() => {});
+        };
+
+        window.toggleSound = (video) => {
+            const unmute = video.muted;
+            if (unmute) {
+                document.querySelectorAll("video").forEach((v) => { if (v !== video) v.muted = true; });
+            }
+            video.muted = !unmute;
+            if (unmute) {
+                video.currentTime = 0; // start from the top when sound comes on
+                video.play().catch(() => {});
+            }
+            return video.muted;
+        };
+
         // Used by the section sub-links on each tab (Photography · Social Content …).
         window.scrollToSection = (id) => {
             const el = document.getElementById(id);

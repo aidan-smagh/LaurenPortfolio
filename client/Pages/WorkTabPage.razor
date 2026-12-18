@@ -19,7 +19,8 @@ else
     <PageTitle>@_tab.Title</PageTitle>
 
     <div class="work" style="--accent: @_tab.Accent">
-        <section class="work-header">
+        <section class="work-header @(HasHero ? "has-hero" : "")"
+                 style="@(HasHero ? $"--hero: url('{_tab.Hero}')" : null)">
             <h1 class="display">@_tab.Title</h1>
 
             @if (!_tab.ComingSoon)
@@ -63,6 +64,8 @@ else
 
     private WorkTab? _tab;
     private bool _loading = true;
+
+    private bool HasHero => !string.IsNullOrWhiteSpace(_tab?.Hero);
 
     // Runs on first load and again when switching between tabs.
     protected override async Task OnParametersSetAsync()

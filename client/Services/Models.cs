@@ -31,9 +31,11 @@ public record Resume(
 
 public record Contact(string Email, string Phone);
 
-public record MediaItem(string Type, string Url, string Alt);
+// Type is "image", "video" or "tiktok". VideoId is set for TikTok links the server could resolve.
+public record MediaItem(string Type, string Url, string Alt, string? VideoId = null);
 
-public record Section(string Id, string Label, string Kind, List<MediaItem> Items);
+// Theme is optional, e.g. "asphalt" for a dark section.
+public record Section(string Id, string Label, string Kind, List<MediaItem> Items, string? Theme = null);
 
 public record WorkTab(
     string Slug,
@@ -43,4 +45,5 @@ public record WorkTab(
     string Summary,
     string Accent,
     bool ComingSoon,
-    List<Section> Sections);
+    List<Section> Sections,
+    string? Hero); // optional background photo behind the title

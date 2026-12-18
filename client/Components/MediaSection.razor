@@ -1,10 +1,10 @@
 @* One section of a work tab: Photography, Videography or Social Content. *@
-<section class="media-section" id="@Section.Id">
+<section class="media-section @(Section.Theme is { Length: > 0 } t ? $"theme-{t}" : "")" id="@Section.Id">
     <h2 class="section-title">@Section.Label</h2>
 
     @if (Section.Items.Count == 0)
     {
-        <EmptyMedia Folder="@($"{Slug}/{Section.Id}")" />
+        <EmptyMedia Folder="@($"{Slug}/{Section.Id}")" AllowsLinks="@(Section.Kind == "social")" />
     }
     else if (Section.Kind == "social")
     {

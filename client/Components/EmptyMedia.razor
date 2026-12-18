@@ -1,8 +1,17 @@
-@* Shown where a section has no files yet, so it's obvious where they go. *@
+@* Shown where a section has nothing in it yet, so it's obvious where things go. *@
 <div class="empty-media">
-    <p>No files yet. Add them to <code>server/media/@Folder/</code></p>
+    <p>
+        No files yet. Add them to <code>server/media/@Folder/</code>
+        @if (AllowsLinks)
+        {
+            <text>, or add TikTok links to this section's <code>links</code> in <code>server/content.json</code></text>
+        }
+    </p>
 </div>
 
 @code {
     [Parameter, EditorRequired] public string Folder { get; set; } = "";
+
+    /// <summary>Social sections also take TikTok links.</summary>
+    [Parameter] public bool AllowsLinks { get; set; }
 }

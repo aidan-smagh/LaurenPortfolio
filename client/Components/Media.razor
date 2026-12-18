@@ -1,8 +1,42 @@
-@if (Item.Type == "video")
+@if (Item.Type == "tiktok")
+{
+    @if (Item.VideoId is not null)
+    {
+        @* TikTok's official embedded player, with the same settings as TikTok's own
+           embed code (without embed_from=oembed it shows a "Watch on TikTok" screen).
+           Loads only when scrolled near. *@
+        <iframe class="tiktok-player"
+                src="@($"https://www.tiktok.com/player/v1/{Item.VideoId}?embed_from=oembed&music_info=0&description=0&rel=0")"
+                title="@Item.Alt"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share"
+                allowfullscreen></iframe>
+    }
+    else
+    {
+        <a class="tiktok-fallback" href="@Item.Url" target="_blank" rel="noopener">Watch on TikTok ↗</a>
+    }
+}
+else if (Item.Type == "instagram")
+{
+    @* Instagram's official embed (VideoId is e.g. "reel/ABC123"). *@
+    <iframe class="tiktok-player instagram-player"
+            src="@($"https://www.instagram.com/{Item.VideoId}/embed/")"
+            title="@Item.Alt"
+            loading="lazy"
+            allow="encrypted-media; fullscreen; picture-in-picture"
+            allowfullscreen
+            scrolling="no"></iframe>
+}
+else if (Item.Type == "link")
+{
+    <a class="tiktok-fallback" href="@Item.Url" target="_blank" rel="noopener">View post ↗</a>
+}
+else if (Item.Type == "video")
 {
     @if (Autoplay)
     {
-        <video src="@Item.Url" autoplay muted loop playsinline aria-label="@Item.Alt"></video>
+        <SocialVideo Item="Item" />
     }
     else
     {

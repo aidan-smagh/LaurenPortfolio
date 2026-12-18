@@ -6,6 +6,12 @@
       "runtimeExecutable": "node",
       "runtimeArgs": ["server/server.js"],
       "port": 3000
+    },
+    {
+      "name": "portfolio-3001",
+      "runtimeExecutable": "env",
+      "runtimeArgs": ["PORT=3001", "node", "server/server.js"],
+      "port": 3001
     }
   ]
 }

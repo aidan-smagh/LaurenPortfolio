@@ -1,0 +1,47 @@
+@inject IJSRuntime JS
+@implements IDisposable
+
+@* Video in a phone frame: autoplays muted and looping; click to toggle sound.
+   Unmuting one video mutes the others (see toggleSound in index.html). *@
+<button type="button" class="social-video" @onclick="Toggle"
+        aria-label="@(_muted ? "Unmute video" : "Mute video")">
+    <video @ref="_video" src="@Item.Url" autoplay muted loop playsinline preload="metadata"
+           aria-label="@Item.Alt"></video>
+    <span class="sound-badge" aria-hidden="true">@(_muted ? "🔇" : "🔊")</span>
+</button>
+
+@code {
+    [Parameter, EditorRequired] public MediaItem Item { get; set; } = default!;
+
+    private ElementReference _video;
+    private bool _muted = true;
+
+    protected override void OnInitialized() => SoundChanged += OnSoundChanged;
+
+    // The `muted` attribute isn't applied to videos added by script, and browsers
+    // only autoplay muted videos, so set it explicitly and start playback.
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender) await JS.InvokeVoidAsync("startMuted", _video);
+    }
+
+    private async Task Toggle()
+    {
+        _muted = await JS.InvokeAsync<bool>("toggleSound", _video);
+        SoundChanged?.Invoke(this);
+    }
+
+    // Keep every badge in sync when another video is unmuted.
+    private static event Action<SocialVideo>? SoundChanged;
+
+    private void OnSoundChanged(SocialVideo source)
+    {
+        if (source != this && !_muted)
+        {
+            _muted = true;
+            InvokeAsync(StateHasChanged);
+        }
+    }
+
+    public void Dispose() => SoundChanged -= OnSoundChanged;
+}
