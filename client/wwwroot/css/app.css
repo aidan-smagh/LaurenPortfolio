@@ -80,14 +80,20 @@ a { color: inherit; }
     line-height: 0.88;
     letter-spacing: -0.01em;
     margin: 0;
+    white-space: pre-line; /* a line break in the title (\n in content.json) starts a new line */
 }
 
 .hero, .work-header {
-    padding: clamp(48px, 8vw, 110px) var(--pad) clamp(40px, 6vw, 80px);
+    padding: clamp(28px, 4vw, 56px) var(--pad) clamp(32px, 5vw, 64px);
+}
+
+/* Same top spacing on every work tab, photo header or not, so titles line up. */
+.work-header {
+    padding-top: clamp(40px, 10vh, 110px);
 }
 
 .work-role {
-    margin: 28px 0 0;
+    margin: 20px 0 0;
     text-transform: uppercase;
     letter-spacing: 0.12em;
     font-size: 14px;
@@ -106,7 +112,7 @@ a { color: inherit; }
     display: flex;
     flex-wrap: wrap;
     gap: 8px 32px;
-    margin-top: 36px;
+    margin-top: 24px;
 }
 
 .subnav button {
@@ -129,8 +135,10 @@ a { color: inherit; }
 .work-header.has-hero {
     display: flex;
     flex-direction: column;
-    justify-content: flex-end;
-    min-height: clamp(420px, 72vh, 760px);
+    justify-content: flex-start;
+    /* Fill the screen below the tab bar; text starts near the top so the
+       section buttons are on screen without scrolling. */
+    min-height: max(420px, calc(100svh - 68px));
     color: #fff;
     background-color: #0b1020;
     /* Darken the left and bottom so the text stays readable over the photo. */

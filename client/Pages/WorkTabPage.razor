@@ -16,7 +16,7 @@ else if (_tab is null)
 }
 else
 {
-    <PageTitle>@_tab.Title</PageTitle>
+    <PageTitle>@_tab.Title.Replace('\n', ' ')</PageTitle>
 
     <div class="work" style="--accent: @_tab.Accent">
         <section class="work-header @(HasHero ? "has-hero" : "")"

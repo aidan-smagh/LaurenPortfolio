@@ -183,7 +183,7 @@
     {
       "slug": "braves",
       "label": "Staunton Braves",
-      "title": "Staunton Braves",
+      "title": "Staunton\nBraves",
       "role": "Game Operations & Media Relations Intern, 2026",
       "summary": "During the 2026 Valley Baseball League season, I had the opportunity to work for the Braves across several different areas including photography, social media management, content creation, game operations, and fan engagement initiatives.",
       "comingSoon": false,
@@ -210,16 +210,17 @@
     {
       "slug": "jmu-hockey",
       "label": "JMU Hockey",
-      "title": "JMU Hockey",
-      "role": "Placeholder: your role, season",
-      "summary": "Placeholder: a sentence or two about what you did for JMU Hockey.",
+      "title": "JMU\nHockey",
+      "role": "Social Media Manager & Photographer, 2026",
+      "summary": "In this role, I have focused on developing creative content that showcases the personalities and compelling stories that define the Division II Elite team.",
       "accent": "#cbb677",
       "comingSoon": false,
       "sections": [
         {
           "id": "photography",
           "label": "Photography",
-          "kind": "photos"
+          "kind": "photos",
+          "theme": "asphalt"
         },
         {
           "id": "videography",
@@ -233,7 +234,7 @@
           "links": []
         }
       ],
-      "hero": ""
+      "hero": "/media/jmu-hockey/hero/hockeyHero.png"
     },
     {
       "slug": "dc-united",
