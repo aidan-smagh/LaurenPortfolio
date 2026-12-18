@@ -23,6 +23,16 @@ else
         </div>
     </section>
 
+    @if (HasEquipmentBg)
+    {
+        @* Picture band: the whole image always shows, scaled to the screen width *@
+        <section class="equip-band" id="equipment">
+            <img src="@_home.EquipmentBackground" alt="Camera, phone, microphones, laptop and the editing apps I use" />
+            <h2 class="equip-title">Equipment<br />&amp; Apps<br /></h2>
+        </section>
+    }
+    else
+    {
     <section class="block" id="equipment">
         <h2 class="section-title">Equipment &amp; Apps</h2>
         <div class="kit">
@@ -46,6 +56,7 @@ else
             </div>
         </div>
     </section>
+    }
 
     <section class="block" id="resume">
         <div class="section-head">
@@ -104,6 +115,8 @@ else
 
 @code {
     private HomeContent? _home;
+
+    private bool HasEquipmentBg => !string.IsNullOrWhiteSpace(_home?.EquipmentBackground);
 
     // "(757) 670-0570" -> "+17576700570" for tel: links
     private string PhoneDigits =>

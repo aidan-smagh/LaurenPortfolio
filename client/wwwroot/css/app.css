@@ -327,7 +327,7 @@ a { color: inherit; }
 
 /* Dark asphalt section (set "theme": "asphalt" on a section in content.json). */
 .media-section.theme-asphalt {
-    background-color: #2f3133;
+    background-color: #1f2021;
     /* Fine grain so it reads as asphalt rather than flat grey. */
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     color: #fff;
@@ -408,6 +408,37 @@ a { color: inherit; }
     position: absolute;
     right: 0.75rem;
     top: 0.5rem;
+}
+
+/* ---- Equipment & Apps picture band ---------------------------------------
+   One wide image shown at the full screen width with its height following,
+   so nothing is ever cropped. The title sits over the empty left third and
+   is sized in vw so it shrinks together with the image. */
+
+.equip-band {
+    position: relative;
+    background: #000;
+    scroll-margin-top: 60px;
+}
+
+.equip-band img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.equip-title {
+    position: absolute;
+    left: 4vw;
+    top: 50%;
+    transform: translateY(-50%);
+    margin: 0;
+    font-family: var(--display);
+    font-weight: 400;
+    text-transform: uppercase;
+    font-size: 6.2vw;
+    line-height: 0.92;
+    color: #fff;
 }
 
 /* ---- Resumé ------------------------------------------------------------- */

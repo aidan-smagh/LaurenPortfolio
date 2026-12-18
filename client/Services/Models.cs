@@ -14,7 +14,8 @@ public record HomeContent(
     List<ListItem> Equipment,
     List<ListItem> Apps,
     Resume Resume,
-    Contact Contact);
+    Contact Contact,
+    string? EquipmentBackground = null); // optional photo behind Equipment & Apps
 
 public record ResumeRole(string Title, string Dates, List<string> Bullets);
 

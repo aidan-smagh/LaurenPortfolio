@@ -33,6 +33,7 @@
         "detail": "Details coming soon"
       }
     ],
+    "equipmentBackground": "/media/home/equipment.webp",
     "resume": {
       "pdf": "/media/resume/Lauren-Romanelli-Resume.pdf",
       "education": [
@@ -185,7 +186,7 @@
       "label": "Staunton Braves",
       "title": "Staunton\nBraves",
       "role": "Game Operations & Media Relations Intern, 2026",
-      "summary": "During the 2026 Valley Baseball League season, I had the opportunity to work for the Braves across several different areas including photography, social media management, content creation, game operations, and fan engagement initiatives.",
+      "summary": "During the 2026 Valley Baseball League season, I worked for the Braves across several areas including photography, social media management, content creation, game operations, and fan engagement initiatives.",
       "comingSoon": false,
       "sections": [
         {
