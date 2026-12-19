@@ -178,7 +178,21 @@
     },
     "contact": {
       "email": "lmromanelli@gmail.com",
-      "phone": "(757) 670-0570"
+      "phone": "(757) 670-0570",
+      "socials": [
+        {
+          "platform": "instagram",
+          "url": "https://www.instagram.com/byloloscreative/"
+        },
+        {
+          "platform": "tiktok",
+          "url": "https://www.tiktok.com/@byloloscreative"
+        },
+        {
+          "platform": "linkedin",
+          "url": "https://www.linkedin.com/in/lauren-romanelli/"
+        }
+      ]
     }
   },
   "tabs": [

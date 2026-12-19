@@ -31,7 +31,10 @@ public record Resume(
     List<ResumeEntry> Leadership,
     List<SkillGroup> Skills);
 
-public record Contact(string Email, string Phone);
+public record Contact(string Email, string Phone, List<Social>? Socials = null);
+
+// platform: "instagram", "tiktok" or "linkedin" (picks the logo)
+public record Social(string Platform, string Url);
 
 // Type is "image", "video" or "tiktok". VideoId is set for TikTok links the server could resolve.
 public record MediaItem(string Type, string Url, string Alt, string? VideoId = null);

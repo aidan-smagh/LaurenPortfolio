@@ -113,6 +113,20 @@ else
                 <span class="contact-value">@_home.Contact.Phone</span>
             </a>
         </div>
+
+        @if (_home.Contact.Socials is { Count: > 0 } socials)
+        {
+            <div class="socials">
+                @foreach (var s in socials)
+                {
+                    var label = SocialIcon.Label(s.Platform);
+                    <a class="social-button" href="@s.Url" target="_blank" rel="noopener noreferrer"
+                       aria-label="@label" title="@label">
+                        <SocialIcon Platform="@s.Platform" />
+                    </a>
+                }
+            </div>
+        }
     </section>
 }
 
