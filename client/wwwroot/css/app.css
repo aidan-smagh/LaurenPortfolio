@@ -131,8 +131,10 @@ a { color: inherit; }
 
 .subnav button:hover { border-bottom-color: var(--accent); }
 
-/* Work header with a background photo (set "hero" in content.json). */
-.work-header.has-hero {
+/* Header with a background photo (set "hero" in content.json), on work tabs
+   and on the home page. */
+.work-header.has-hero,
+.hero.has-hero {
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
@@ -148,6 +150,42 @@ a { color: inherit; }
         var(--hero);
     background-size: cover;
     background-position: center 35%;
+}
+
+/* Home title: smaller than the tab titles, with Lauren's name written in a
+   signature-style script across the bottom of it. */
+.home-title {
+    display: inline-block;
+    position: relative;
+}
+
+.home-title .display {
+    font-size: clamp(56px, 9vw, 150px);
+}
+
+.signature {
+    margin: -0.12em 0 0 0.25em;
+    font-family: "Mr Dafoe", cursive;
+    font-size: clamp(44px, 6vw, 100px);
+    line-height: 1;
+    white-space: nowrap;
+    transform: rotate(-4deg);
+    transform-origin: left center;
+    color: var(--ink);
+}
+
+.has-hero .signature {
+    color: #ffeda8;
+    text-shadow: 0 2px 14px rgb(0 0 0 / 0.55);
+}
+
+/* Home photo header: title starts at the same height as on the work tabs */
+.hero.has-hero { padding-top: clamp(40px, 10vh, 110px); }
+
+/* Phones only show a slice of the width: show the right side of the home
+   photo, where Lauren is, instead of the middle. */
+@media (max-width: 700px) {
+    .hero.has-hero { background-position: 66% 35%; }
 }
 
 .has-hero .display { color: #fff; }

@@ -9,8 +9,11 @@
 }
 else
 {
-    <section class="hero">
-        <h1 class="display">Portfolio</h1>
+    <section class="hero @(HasHero ? "has-hero" : "")" style="@(HasHero ? $"--hero: url('{_home.Hero}')" : null)">
+        <div class="home-title">
+            <h1 class="display">Creative<br />Portfolio</h1>
+            <p class="signature">@_home.Name</p>
+        </div>
     </section>
 
     <section class="block" id="about">
@@ -115,6 +118,8 @@ else
 
 @code {
     private HomeContent? _home;
+
+    private bool HasHero => !string.IsNullOrWhiteSpace(_home?.Hero);
 
     private bool HasEquipmentBg => !string.IsNullOrWhiteSpace(_home?.EquipmentBackground);
 
