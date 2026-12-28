@@ -221,6 +221,25 @@ a { color: inherit; }
 
 .about-body p { margin: 0 0 1em; }
 
+/* Text on the left, photo on the right; stacked on small screens. */
+.about-layout.has-photo {
+    display: grid;
+    grid-template-columns: minmax(0, 62ch) minmax(0, 480px);
+    justify-content: space-between;
+    align-items: center;
+    gap: clamp(32px, 5vw, 80px);
+}
+
+.about-photo {
+    width: 100%;
+    height: auto;
+}
+
+@media (max-width: 900px) {
+    .about-layout.has-photo { grid-template-columns: minmax(0, 1fr); }
+    .about-photo { max-width: 480px; }
+}
+
 .kit {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));

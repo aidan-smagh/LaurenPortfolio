@@ -178,7 +178,12 @@ app.get("/api/nav", (req, res) => {
 });
 
 app.get("/api/home", (req, res) => {
-  res.json(loadContent().home);
+  const { home } = loadContent();
+  // The first photo in media/home/about/ shows beside the About Me text.
+  const photo = listMedia({ slug: "home", title: home.name }, { id: "about", label: "About" }).find(
+    (m) => m.type === "image"
+  );
+  res.json({ ...home, aboutPhoto: photo?.url ?? null });
 });
 
 app.get("/api/tabs/:slug", async (req, res) => {

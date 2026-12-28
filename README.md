@@ -30,6 +30,7 @@ Text for every page (bio, equipment, apps, role and summary per tab, accent colo
 Drop files into the matching folder. They appear automatically, sorted by filename, so prefix them `01-`, `02-` … to control order:
 
 ```
+server/media/home/about/             ← one photo, shown beside About Me
 server/media/braves/photography/
 server/media/braves/social/          ← shown inside phone frames
 server/media/jmu-hockey/photography/

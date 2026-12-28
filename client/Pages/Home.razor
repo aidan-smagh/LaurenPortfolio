@@ -17,11 +17,19 @@ else
     </section>
 
     <section class="block" id="about">
-        <h2 class="section-title">About Me</h2>
-        <div class="about-body">
-            @foreach (var p in _home.About)
+        <div class="about-layout @(HasAboutPhoto ? "has-photo" : "")">
+            <div>
+                <h2 class="section-title">About Me</h2>
+                <div class="about-body">
+                    @foreach (var p in _home.About)
+                    {
+                        <p>@p</p>
+                    }
+                </div>
+            </div>
+            @if (HasAboutPhoto)
             {
-                <p>@p</p>
+                <img class="about-photo" src="@_home.AboutPhoto" alt="@_home.Name" />
             }
         </div>
     </section>
@@ -134,6 +142,8 @@ else
     private HomeContent? _home;
 
     private bool HasHero => !string.IsNullOrWhiteSpace(_home?.Hero);
+
+    private bool HasAboutPhoto => !string.IsNullOrWhiteSpace(_home?.AboutPhoto);
 
     private bool HasEquipmentBg => !string.IsNullOrWhiteSpace(_home?.EquipmentBackground);
 

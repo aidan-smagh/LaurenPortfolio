@@ -16,7 +16,8 @@ public record HomeContent(
     Resume Resume,
     Contact Contact,
     string? EquipmentBackground = null, // optional picture band for Equipment & Apps
-    string? Hero = null);               // optional photo behind the home title
+    string? Hero = null,                // optional photo behind the home title
+    string? AboutPhoto = null);         // first photo in server/media/home/about/, if any
 
 public record ResumeRole(string Title, string Dates, List<string> Bullets);
 
