@@ -2,18 +2,29 @@
 @implements IDisposable
 
 @* Video in a phone frame: autoplays muted and looping; click to toggle sound.
-   Unmuting one video mutes the others (see toggleSound in index.html). *@
-<button type="button" class="social-video" @onclick="Toggle"
-        aria-label="@(_muted ? "Unmute video" : "Mute video")">
-    <video @ref="_video" src="@Item.Url" autoplay muted loop playsinline preload="metadata"
-           aria-label="@Item.Alt"></video>
-    <span class="sound-badge" aria-hidden="true">@(_muted ? "🔇" : "🔊")</span>
-</button>
+   Unmuting one video mutes the others (see toggleSound in index.html).
+   The playback bar at the bottom is run by setupPlaybar in index.html. *@
+<div class="social-video">
+    <button type="button" class="social-tap" @onclick="Toggle"
+            aria-label="@(_muted ? "Unmute video" : "Mute video")">
+        <video @ref="_video" src="@Item.Url" autoplay muted loop playsinline preload="metadata"
+               aria-label="@Item.Alt"></video>
+        <span class="sound-badge" aria-hidden="true">@(_muted ? "🔇" : "🔊")</span>
+    </button>
+    <div class="playbar" @ref="_playbar">
+        <button type="button" class="play-toggle" aria-label="Play video">
+            <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" /></svg>
+            <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z" /></svg>
+        </button>
+        <input type="range" class="seek" min="0" max="1000" step="1" aria-label="Video position" />
+    </div>
+</div>
 
 @code {
     [Parameter, EditorRequired] public MediaItem Item { get; set; } = default!;
 
     private ElementReference _video;
+    private ElementReference _playbar;
     private bool _muted = true;
 
     protected override void OnInitialized() => SoundChanged += OnSoundChanged;
@@ -22,7 +33,9 @@
     // only autoplay muted videos, so set it explicitly and start playback.
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        if (firstRender) await JS.InvokeVoidAsync("startMuted", _video);
+        if (!firstRender) return;
+        await JS.InvokeVoidAsync("setupPlaybar", _video, _playbar);
+        await JS.InvokeVoidAsync("startMuted", _video);
     }
 
     private async Task Toggle()

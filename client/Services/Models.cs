@@ -17,7 +17,10 @@ public record HomeContent(
     Contact Contact,
     string? EquipmentBackground = null, // optional picture band for Equipment & Apps
     string? Hero = null,                // optional photo behind the home title
-    string? AboutPhoto = null);         // first photo in server/media/home/about/, if any
+    string? AboutPhoto = null,          // first photo in server/media/home/about/, if any
+    Link? AboutLink = null);            // optional button under that photo
+
+public record Link(string Label, string Url);
 
 public record ResumeRole(string Title, string Dates, List<string> Bullets);
 
@@ -41,7 +44,8 @@ public record Social(string Platform, string Url);
 public record MediaItem(string Type, string Url, string Alt, string? VideoId = null);
 
 // Theme is optional, e.g. "asphalt" for a dark section.
-public record Section(string Id, string Label, string Kind, List<MediaItem> Items, string? Theme = null);
+// Text is optional: paragraphs shown on the right, with the section's pictures on the left.
+public record Section(string Id, string Label, string Kind, List<MediaItem> Items, string? Theme = null, List<string>? Text = null);
 
 public record WorkTab(
     string Slug,

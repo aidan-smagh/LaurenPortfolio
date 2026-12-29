@@ -43,6 +43,38 @@
             return video.muted;
         };
 
+        // Playback bar on the social videos: play/pause button and a seek slider.
+        window.setupPlaybar = (video, bar) => {
+            const button = bar.querySelector(".play-toggle");
+            const seek = bar.querySelector(".seek");
+            const time = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+
+            const showPosition = () => {
+                const done = video.duration ? video.currentTime / video.duration : 0;
+                seek.value = done * 1000;
+                seek.style.setProperty("--done", `${done * 100}%`);
+                seek.setAttribute("aria-valuetext", `${time(video.currentTime)} of ${time(video.duration || 0)}`);
+            };
+            const showState = () => {
+                bar.classList.toggle("playing", !video.paused);
+                button.setAttribute("aria-label", video.paused ? "Play video" : "Pause video");
+            };
+
+            button.addEventListener("click", () => {
+                if (video.paused) video.play().catch(() => {});
+                else video.pause();
+            });
+            seek.addEventListener("input", () => {
+                if (!video.duration) return;
+                video.currentTime = (seek.value / 1000) * video.duration;
+                showPosition();
+            });
+            ["timeupdate", "loadedmetadata", "seeked"].forEach((e) => video.addEventListener(e, showPosition));
+            ["play", "pause"].forEach((e) => video.addEventListener(e, showState));
+            showPosition();
+            showState();
+        };
+
         // Used by the section sub-links on each tab (Photography · Social Content …).
         window.scrollToSection = (id) => {
             const el = document.getElementById(id);

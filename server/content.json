@@ -2,6 +2,10 @@
   "home": {
     "name": "Lauren Romanelli",
     "hero": "/media/home/hero.webp",
+    "aboutLink": {
+      "label": "Find me on Gondola",
+      "url": "https://gondola.cc/lauren_romanelli"
+    },
     "about": [
         "I am a senior at James Madison University pursuing dual degrees in Communication Studies and Media Arts & Design. I have a passion for bringing storytelling into the world of sports through creative content that connects and engages with fans.",
         "My path into the world of sports started this past summer when I had the opportunity to server as an intern with the Staunton Braves baseball team. Here, I saw firsthand how sports can bring people from all walks of life together, and the sense of community within the stadium has stuck with me ever since. This experience helped me realize that I wanted to play a part in creating a sense of connection between teams and their fans through creative media.",
@@ -220,7 +224,12 @@
         {
           "id": "bugaloo",
           "label": "Bugaloo Ball",
-          "kind": "extra"
+          "kind": "extra",
+          "text": [
+            "During my 2026 season with the Braves, we introduced the first-ever \"Bugaloo Ball\" games, featuring two nights of entertainment-focused baseball under the traditional Banana Ball rules and regulations. With the support of my supervisors, I was given the opportunity to take the lead in planning, directing, and executing the entertainment for these events.",
+            "From creating the production schedule and planning skits, to teaching choreography and cutting soundtracks, or even directing the teams and coaches in-game, I was given complete creative freedom to bring these events to life and create memorable experiences for the fans. In addition to overseeing entertainment, I also served as the primary media relations intern, balancing event production with ensuring that every performance was captured.",
+            "This experience challenged me to become a stronger leader, innovator, and problem-solver while allowing me to explore a new passion for entertainment planning and production."
+          ]
         }
       ],
       "hero": "/media/braves/hero/dugout.webp"

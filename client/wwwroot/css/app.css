@@ -230,6 +230,12 @@ a { color: inherit; }
     gap: clamp(32px, 5vw, 80px);
 }
 
+.about-side {
+    display: grid;
+    justify-items: center;
+    gap: 20px;
+}
+
 .about-photo {
     width: 100%;
     height: auto;
@@ -237,8 +243,20 @@ a { color: inherit; }
 
 @media (max-width: 900px) {
     .about-layout.has-photo { grid-template-columns: minmax(0, 1fr); }
-    .about-photo { max-width: 480px; }
+    .about-side, .side-media { max-width: 480px; }
 }
+
+/* Work-tab sections with text mirror the About Me layout: picture on the left,
+   heading and text on the right. Small screens keep the heading first. */
+.media-section .about-layout .section-title { text-align: left; }
+
+@media (min-width: 901px) {
+    .media-section .about-layout { grid-template-columns: minmax(0, 480px) minmax(0, 62ch); }
+    .media-section .side-media { order: -1; }
+}
+
+.side-media { display: grid; gap: 16px; }
+.side-media img, .side-media video { width: 100%; height: auto; }
 
 .kit {
     display: grid;
@@ -328,9 +346,14 @@ a { color: inherit; }
     object-fit: cover;
 }
 
-/* Social video: the whole screen is the mute/unmute button. */
+/* Social video: the whole screen is the mute/unmute button, with a playback
+   bar along the bottom. */
 .social-video {
     position: relative;
+    height: 100%;
+}
+
+.social-tap {
     display: block;
     width: 100%;
     height: 100%;
@@ -346,10 +369,71 @@ a { color: inherit; }
     object-fit: cover;
 }
 
+.playbar {
+    position: absolute;
+    inset: auto 0 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 20px 14px 10px 8px;
+    background: linear-gradient(to top, rgb(0 0 0 / 0.7), rgb(0 0 0 / 0));
+}
+
+.play-toggle {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #fff;
+    cursor: pointer;
+}
+
+.play-toggle svg { width: 18px; height: 18px; fill: currentColor; }
+.playbar .icon-pause, .playbar.playing .icon-play { display: none; }
+.playbar.playing .icon-pause { display: block; }
+
+/* The input is taller than the visible line so it's easy to grab. */
+.seek {
+    -webkit-appearance: none;
+    appearance: none;
+    flex: 1;
+    min-width: 0;
+    height: 28px;
+    margin: 0;
+    background: linear-gradient(to right, #fff var(--done, 0%), rgb(255 255 255 / 0.35) var(--done, 0%))
+        center / 100% 4px no-repeat;
+    cursor: pointer;
+}
+
+.seek::-webkit-slider-runnable-track { background: none; }
+.seek::-moz-range-track { background: none; }
+
+.seek::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #fff;
+}
+
+.seek::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+    border: 0;
+    border-radius: 50%;
+    background: #fff;
+}
+
+.play-toggle:focus-visible, .seek:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
+
 .sound-badge {
     position: absolute;
     right: 10px;
-    bottom: 10px;
+    bottom: 58px;
     display: grid;
     place-items: center;
     width: 32px;
@@ -730,4 +814,6 @@ a { color: inherit; }
     .tab { font-size: 12px; }
     .phone { padding: 6px; border-radius: 22px; }
     .phone-screen { border-radius: 17px; }
+    .playbar { gap: 2px; padding: 12px 10px 6px 4px; }
+    .sound-badge { right: 6px; bottom: 46px; }
 }

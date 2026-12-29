@@ -32,6 +32,7 @@ Drop files into the matching folder. They appear automatically, sorted by filena
 ```
 server/media/home/about/             ← one photo, shown beside About Me
 server/media/braves/photography/
+server/media/braves/bugaloo/         ← Bugaloo Ball picture (its text is "text" in content.json)
 server/media/braves/social/          ← shown inside phone frames
 server/media/jmu-hockey/photography/
 server/media/jmu-hockey/videography/ ← .mp4 / .mov / .webm

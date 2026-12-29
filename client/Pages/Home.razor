@@ -29,7 +29,13 @@ else
             </div>
             @if (HasAboutPhoto)
             {
-                <img class="about-photo" src="@_home.AboutPhoto" alt="@_home.Name" />
+                <div class="about-side">
+                    <img class="about-photo" src="@_home.AboutPhoto" alt="@_home.Name" />
+                    @if (_home.AboutLink is { } link)
+                    {
+                        <a class="pill-button" href="@link.Url" target="_blank" rel="noopener noreferrer">@link.Label ↗</a>
+                    }
+                </div>
             }
         </div>
     </section>

@@ -1,45 +1,75 @@
 @* One section of a work tab: Photography, Videography or Social Content. *@
 <section class="media-section @(Section.Theme is { Length: > 0 } t ? $"theme-{t}" : "")" id="@Section.Id">
-    <h2 class="section-title">@Section.Label</h2>
-
-    @if (Section.Items.Count == 0)
+    @if (HasText)
     {
-        <EmptyMedia Folder="@($"{Slug}/{Section.Id}")" AllowsLinks="@(Section.Kind == "social")" />
-    }
-    else if (Section.Kind == "social")
-    {
-        <div class="phones">
-            @foreach (var item in Section.Items)
-            {
-                <div class="phone">
-                    <div class="phone-screen">
-                        <Media Item="item" Autoplay="true" />
-                    </div>
+        @* About Me layout, mirrored in app.css: picture on the left, heading and text on the right *@
+        <div class="about-layout has-photo">
+            <div>
+                <h2 class="section-title">@Section.Label</h2>
+                <div class="about-body">
+                    @foreach (var p in Section.Text!)
+                    {
+                        <p>@p</p>
+                    }
                 </div>
-            }
-        </div>
-    }
-    else if (Section.Kind == "videos")
-    {
-        <div class="video-grid">
-            @foreach (var item in Section.Items)
-            {
-                <Media Item="item" />
-            }
+            </div>
+            <div class="side-media">
+                @if (Section.Items.Count == 0)
+                {
+                    <EmptyMedia Folder="@($"{Slug}/{Section.Id}")" />
+                }
+                @foreach (var item in Section.Items)
+                {
+                    <Media Item="item" />
+                }
+            </div>
         </div>
     }
     else
     {
-        <div class="photo-grid">
-            @foreach (var item in Section.Items)
-            {
-                <Media Item="item" />
-            }
-        </div>
+        <h2 class="section-title">@Section.Label</h2>
+
+        @if (Section.Items.Count == 0)
+        {
+            <EmptyMedia Folder="@($"{Slug}/{Section.Id}")" AllowsLinks="@(Section.Kind == "social")" />
+        }
+        else if (Section.Kind == "social")
+        {
+            <div class="phones">
+                @foreach (var item in Section.Items)
+                {
+                    <div class="phone">
+                        <div class="phone-screen">
+                            <Media Item="item" Autoplay="true" />
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else if (Section.Kind == "videos")
+        {
+            <div class="video-grid">
+                @foreach (var item in Section.Items)
+                {
+                    <Media Item="item" />
+                }
+            </div>
+        }
+        else
+        {
+            <div class="photo-grid">
+                @foreach (var item in Section.Items)
+                {
+                    <Media Item="item" />
+                }
+            </div>
+        }
     }
 </section>
 
 @code {
     [Parameter, EditorRequired] public string Slug { get; set; } = "";
     [Parameter, EditorRequired] public Section Section { get; set; } = default!;
+
+    private bool HasText => Section.Text is { Count: > 0 };
 }
