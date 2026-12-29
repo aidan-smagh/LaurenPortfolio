@@ -169,7 +169,7 @@ const app = express();
 
 // ---- API ------------------------------------------------------------------
 
-app.get("/api/nav", (req, res) => {
+app.get("/api/nav.json", (req, res) => {
   const { home, tabs } = loadContent();
   res.json({
     name: home.name,
@@ -177,7 +177,7 @@ app.get("/api/nav", (req, res) => {
   });
 });
 
-app.get("/api/home", (req, res) => {
+app.get("/api/home.json", (req, res) => {
   const { home } = loadContent();
   // The first photo in media/home/about/ shows beside the About Me text.
   const photo = listMedia({ slug: "home", title: home.name }, { id: "about", label: "About" }).find(
@@ -186,7 +186,7 @@ app.get("/api/home", (req, res) => {
   res.json({ ...home, aboutPhoto: photo?.url ?? null });
 });
 
-app.get("/api/tabs/:slug", async (req, res) => {
+app.get("/api/tabs/:slug.json", async (req, res) => {
   const tab = loadContent().tabs.find((t) => t.slug === req.params.slug);
   if (!tab) return res.status(404).json({ error: "Not found" });
   const sections = await Promise.all(

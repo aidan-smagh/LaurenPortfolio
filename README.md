@@ -14,6 +14,16 @@ npm run dev      # builds the C# frontend, then starts http://localhost:3000
 
 After the first build, `npm start` runs the server without rebuilding. Rebuild (`npm run build`) after changing anything in `client/`.
 
+## Static export (GitHub Pages)
+
+```bash
+cd server
+npm run export                      # for <user>.github.io
+npm run export -- /repo-name        # for <user>.github.io/repo-name
+```
+
+This builds the frontend and writes the whole site to `site/` (not committed here). Publish the contents of that folder. Run it again after any change to content, media or code.
+
 ## Tabs (routes)
 
 | Route         | Page                                         |

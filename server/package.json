@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node server.js",
     "build": "dotnet publish ../client/Client.csproj -c Release -o ../client/dist -p:CustomAfterMicrosoftCommonTargets=",
-    "dev": "npm run build && npm start"
+    "dev": "npm run build && npm start",
+    "export": "npm run build && node export.js"
   },
   "dependencies": {
     "express": "^4.22.3",
