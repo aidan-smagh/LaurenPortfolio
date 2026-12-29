@@ -26,12 +26,15 @@ public record ResumeRole(string Title, string Dates, List<string> Bullets);
 
 public record ResumeEntry(string Org, string Location, List<ResumeRole> Roles);
 
+public record Accolade(string Title, string Dates);
+
 public record SkillGroup(string Label, List<string> Items);
 
 public record Resume(
     string Pdf,
     List<ResumeEntry> Education,
     List<ResumeEntry> Experience,
+    List<Accolade> Accolades,
     List<ResumeEntry> Leadership,
     List<SkillGroup> Skills);
 

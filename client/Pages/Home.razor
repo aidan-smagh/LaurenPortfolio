@@ -93,6 +93,22 @@ else
 
             <ResumeGroup Label="Education" Entries="_home.Resume.Education" />
             <ResumeGroup Label="Experience" Entries="_home.Resume.Experience" />
+
+            <div class="resume-group">
+                <h3 class="resume-label">Accolades</h3>
+                <div>
+                    @foreach (var accolade in _home.Resume.Accolades)
+                    {
+                        <div class="resume-role">
+                            <div class="resume-role-head">
+                                <span class="resume-title">@accolade.Title</span>
+                                <span class="resume-dates">@accolade.Dates</span>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+
             <ResumeGroup Label="Leadership" Entries="_home.Resume.Leadership" />
 
             <div class="resume-group">
